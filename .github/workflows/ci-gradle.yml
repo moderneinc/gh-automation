@@ -42,6 +42,9 @@ on:
       CODEGENOME_TOKEN:
         description: Token for artifacts.codegenomeproject.org, used to resolve org.openrewrite and io.moderne dependencies.
         required: false
+      CGP_BUILD_CACHE_TOKEN:
+        description: A Moderne staff CGP token, with which a build that reads it reads and writes CGP's build cache.
+        required: false
       OPS_GITHUB_ACTIONS_WEBHOOK:
         required: false
 
@@ -56,6 +59,7 @@ env:
   MODERNE_ARTIFACTORY_PASSWORD: ${{ secrets.moderne_artifactory_password }}
   ORG_GRADLE_PROJECT_codegenomeUsername: ${{ secrets.CODEGENOME_USERNAME }}
   ORG_GRADLE_PROJECT_codegenomePassword: ${{ secrets.CODEGENOME_TOKEN }}
+  CGP_BUILD_CACHE_TOKEN: ${{ secrets.CGP_BUILD_CACHE_TOKEN }}
 
 jobs:
   build:
