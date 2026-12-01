@@ -42,6 +42,9 @@ on:
       CODEGENOME_TOKEN:
         description: Token for artifacts.codegenomeproject.org, used to resolve org.openrewrite and io.moderne dependencies.
         required: false
+      CGP_BUILD_CACHE_TOKEN:
+        description: A Moderne staff CGP token, with which a build that reads it reads and writes CGP's build cache.
+        required: false
       OPS_GITHUB_ACTIONS_WEBHOOK:
         required: false
 
@@ -78,6 +81,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v5
       - name: build
         run: ./gradlew ${{ env.GRADLE_SWITCHES }} build
+        env:
+          CGP_BUILD_CACHE_TOKEN: ${{ secrets.CGP_BUILD_CACHE_TOKEN }}
 
       - name: Upload test reports on failure
         if: failure() && inputs.publish_tests
