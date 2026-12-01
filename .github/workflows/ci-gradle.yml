@@ -43,7 +43,7 @@ on:
         description: Token for artifacts.codegenomeproject.org, used to resolve org.openrewrite and io.moderne dependencies.
         required: false
       CGP_BUILD_CACHE_TOKEN:
-        description: The repository's own credential for CGP's build cache, with which a build that reads it reads and writes the repository's store.
+        description: A Moderne staff CGP token, with which a build that reads it reads and writes CGP's build cache.
         required: false
       OPS_GITHUB_ACTIONS_WEBHOOK:
         required: false
