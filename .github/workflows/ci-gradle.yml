@@ -84,6 +84,8 @@ jobs:
 
       - name: setup gradle
         uses: gradle/actions/setup-gradle@v5
+        with:
+          cache-cleanup: always
       - name: build
         run: ./gradlew ${{ env.GRADLE_SWITCHES }} build
         env:
