@@ -19,6 +19,11 @@ on:
         default: ubuntu-latest
         type: string
         required: false
+      tasks:
+        description: The Gradle tasks to run, for a repository whose CI does not need all of build
+        default: build
+        type: string
+        required: false
     secrets:
       gradle_enterprise_access_key:
         description: Value of the Gradle Enterprise access token to use.
@@ -87,8 +92,9 @@ jobs:
         with:
           cache-cleanup: always
       - name: build
-        run: ./gradlew ${{ env.GRADLE_SWITCHES }} build
+        run: ./gradlew ${{ env.GRADLE_SWITCHES }} $TASKS
         env:
+          TASKS: ${{ inputs.tasks }}
           CGP_BUILD_CACHE_TOKEN: ${{ secrets.CGP_BUILD_CACHE_TOKEN }}
 
       - name: Upload test reports on failure
